@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Teacher Attendance</h1><p class="muted">Teachers submit their own attendance. Administrators can review all submissions.</p>
+{% if session.get('role')=='teacher' %}
+<div class="card"><h2>Submit today's attendance</h2>
+{% if own %}<p class="success-text">You have already submitted: <b>{{ own.status }}</b> for {{ own.attendance_date }}.</p>
+{% else %}<form method="post"><label>Date</label><input type="date" name="attendance_date" value="{{ today }}" readonly>
+<label>Status</label><select name="status" required><option>Present</option><option>Absent</option><option>Casual Leave</option><option>Medical Leave</option><option>On Duty</option><option>Late Arrival</option></select>
+<button>Submit attendance</button></form>{% endif %}</div>
+{% endif %}
+<div class="card"><div class="row"><h2>{% if session.get('role')=='admin' %}All teacher submissions{% else %}My attendance history{% endif %}</h2>
+{% if session.get('role')=='admin' %}<a class="button secondary" href="{{ url_for('export_attendance') }}">Download CSV</a>{% endif %}</div>
+<div class="table-scroll"><table><tr><th>Teacher</th><th>Staff ID</th><th>Date</th><th>Status</th><th>Submitted at</th></tr>
+{% for r in rows %}<tr><td>{{ r.teacher_name }}</td><td>{{ r.staff_id }}</td><td>{{ r.attendance_date }}</td><td>{{ r.status }}</td><td>{{ r.submitted_at }}</td></tr>{% else %}<tr><td colspan="5">No attendance records yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

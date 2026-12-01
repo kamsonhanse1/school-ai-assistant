@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>School Dashboard</h1><p class="muted">Welcome, {{ session.get('display_name') }}.</p>
+<div class="stats"><div class="stat"><span>Teacher accounts</span><strong>{{ staff }}</strong></div><div class="stat"><span>Student records</span><strong>{{ students }}</strong></div><div class="stat"><span>Today's teacher submissions</span><strong>{{ today }}</strong></div><div class="stat"><span>Notices</span><strong>{{ notices }}</strong></div></div>
+<h2>School modules</h2><div class="grid">
+<a class="tile" href="{{ url_for('teacher_attendance') }}"><b>🕒 Teacher Attendance</b><span>Submit and review attendance</span></a>
+{% for key,cfg in modules.items() if session.get('role')=='admin' or key in ['student-attendance','leave','timetable','lessons','exams','homework','notices'] %}
+<a class="tile" href="{{ url_for('module_page',module=key) }}"><b>{{ cfg.title }}</b><span>Open module and add records</span></a>{% endfor %}
+</div>
+<div class="notice"><b>AI assistant:</b> This version provides school record-management modules. AI generation is not connected yet; it can be added after school approval and privacy review.</div>
+{% endblock %}

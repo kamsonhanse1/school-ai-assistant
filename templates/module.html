@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ cfg.title }}</h1><p class="muted">Enter a record below. Use fictional information in this demonstration.</p>
+<div class="card"><h2>Add new record</h2><form method="post" class="form-grid">
+{% for field in cfg.fields %}<div><label>{{ field.replace('_',' ')|title }}</label>
+{% if 'date' in field %}<input type="date" name="{{ field }}">
+{% elif field in ['reason','message','objective','explanation','activities','homework','instructions','description','remarks'] %}<textarea name="{{ field }}" rows="2"></textarea>
+{% else %}<input name="{{ field }}" {% if field in ['amount','marks_obtained','maximum_marks'] %}type="number" step="0.01"{% else %}type="text"{% endif %}>{% endif %}</div>{% endfor %}
+<div class="full"><button>Save record</button></div></form></div>
+<div class="card"><h2>Saved records ({{ records|length }})</h2><div class="table-scroll"><table>
+<tr>{% for field in cfg.fields %}<th>{{ field.replace('_',' ')|title }}</th>{% endfor %}<th>Created</th>{% if session.get('role')=='admin' %}<th>Action</th>{% endif %}</tr>
+{% for r in records %}<tr>{% for field in cfg.fields %}<td>{{ r.get(field,'') }}</td>{% endfor %}<td>{{ r.created_at }}</td>
+{% if session.get('role')=='admin' %}<td><form method="post" action="{{ url_for('delete_record',record_id=r.id) }}" onsubmit="return confirm('Delete this record?')"><button class="danger small">Delete</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ cfg.fields|length+2 }}">No records yet.</td></tr>{% endfor %}</table></div></div>{% endblock %}

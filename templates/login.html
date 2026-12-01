@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Login · School AI Assistant{% endblock %}{% block content %}
+<div class="login card"><h1>School AI Assistant</h1><p>School Management & Academic Support System</p>
+<form method="post"><label>Username</label><input name="username" required autocomplete="username">
+<label>Password</label><input name="password" type="password" required autocomplete="current-password">
+<button>Sign in</button></form>
+<div class="hint"><b>Initial demo accounts</b><br>Admin: <code>admin</code> / <code>ChangeMe123!</code><br>Teacher: <code>teacher1</code> / <code>Teacher123!</code><br><br>Change these passwords before any real use.</div></div>{% endblock %}
