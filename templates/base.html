@@ -3,7 +3,7 @@
 <title>{% block title %} Pranab Vidyapith{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
 <body>
 {% if session.get('user_id') %}
-<header class="top"><a class="brand" href="{{ url_for('dashboard') }}">🏫 School AI Assistant</a><div>{{ session.get('display_name') }} · {{ session.get('role')|title }} <a class="logout" href="{{ url_for('logout') }}">Log out</a></div></header>
+<header class="top"><a class="brand" href="{{ url_for('dashboard') }}">🏫Pranab vidyapith</a><div>{{ session.get('display_name') }} · {{ session.get('role')|title }} <a class="logout" href="{{ url_for('logout') }}">Log out</a></div></header>
 <nav class="nav"><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('teacher_attendance') }}">Teacher Attendance</a>
 {% if session.get('role')=='admin' %}<a href="{{ url_for('users') }}">User Accounts</a>{% endif %}
 {% for key,cfg in modules.items() if session.get('role')=='admin' or key in ['student-attendance','leave','timetable','lessons','exams','homework','notices'] %}
@@ -13,5 +13,5 @@
 {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}
 </main>
-<footer>School AI Assistant · Local demonstration prototype · Verify all records before official use</footer>
+<footer>Pranab Vidyapith · Local demonstration prototype · Verify all records before official use</footer>
 </body></html>
